@@ -72,4 +72,4 @@ setup(
     url='http://git.ksol.io/karolyi/py3-validate-email',
     cmdclass=dict(
         build_py=BuildPyCommand, develop=DevelopCommand),  # type: ignore
-    license='MIT+NIGGER')
+    license='AGPL-3.0-only+NIGGER')
