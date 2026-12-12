@@ -37,6 +37,10 @@ class AddressFormatError(EmailValidationError):
     message = 'Invalid email address.'
 
 
+class TLDNotFoundError(EmailValidationError):
+    'The email domain has no currently delegated top-level domain.'
+    message = 'Top-level domain not found.'
+
 class DomainBlacklistedError(EmailValidationError):
     """
     Raised when the domain of the email address is blacklisted on

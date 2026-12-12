@@ -8,3 +8,4 @@ venv
 .eggs
 pyrightconfig.json
 __pycache__
+.idea

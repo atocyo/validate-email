@@ -70,3 +70,15 @@ class EmailAddress(object):
         address.
         """
         return self._ace_domain
+
+    @property
+    def dns_domain(self) -> str:
+        'The lowercase ASCII domain used for DNS queries and cache keys.'
+        return self.ace_domain.lower()
+
+    @property
+    def tld(self) -> Optional[str]:
+        'The final DNS label, or None for a bracketed IP literal.'
+        if self.domain_literal_ip is not None:
+            return None
+        return self.dns_domain.rstrip('.').rsplit('.', 1)[-1]
