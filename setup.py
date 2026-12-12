@@ -59,6 +59,7 @@ setup(
     name='py3-validate-email',
     version='1.0.12',
     packages=find_packages(exclude=['tests']),
+    package_data={'validate_email': ['tlds.txt']},
     install_requires=[
         'dnspython~=2.2', 'idna~=3.3', 'filelock~=3.7',
         'typing_extensions~=4.4'],

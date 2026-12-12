@@ -23,6 +23,7 @@ Basic usage:
     is_valid = validate_email(
         email_address='example@example.com',
         check_format=True,
+        check_tld=False,
         check_blacklist=True,
         check_dns=True,
         dns_timeout=10,
@@ -86,13 +87,19 @@ Please note that `SMTPTemporaryError` indicates an ambiguous check result rather
 
 ## The checks
 
-By default, all checks are enabled, but each of them can be disabled by one of the `check_...` parameters. Note that, however, `check_smtp` implies `check_dns`.
+All checks except `check_tld` are enabled by default. Enabling `check_smtp` implies `check_dns`.
 
 ### `check_format`
 
 Check whether the given email address conforms to the general format requirements of valid email addresses.
 
 validate_email_or_fail() raises AddressFormatError on any failure of this test.
+
+### `check_tld`
+
+Set `check_tld=True` to check the final domain label against the [IANA list](https://data.iana.org/TLD/tlds-alpha-by-domain.txt) before DNS lookup. Single-label domains and unknown TLDs raise `TLDNotFoundError` in `validate_email_or_fail()` and return `False` in `validate_email()`. Bracketed IP literals skip this check.
+
+The package includes a snapshot. When this check is used, a background task refreshes the cached list every five days. Set `PY3VE_IGNORE_UPDATER=1` to disable downloads. Failed updates retain the previous list. If both local lists are unusable, the check logs an error and skips validation of the TLD.
 
 ### `check_blacklist`
 

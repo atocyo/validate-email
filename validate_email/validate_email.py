@@ -29,6 +29,7 @@ simply accept everything and send a bounce notification later. Hence, a
 
 def validate_email_or_fail(
     email_address: str, *, check_format: bool = True,
+    check_tld: bool = False,
     check_blacklist: bool = True, check_dns: bool = True,
     dns_timeout: float = 10, check_smtp: bool = True,
     smtp_timeout: float = 10, smtp_helo_host: Optional[str] = None,
@@ -44,6 +45,9 @@ def validate_email_or_fail(
     email_address_to = EmailAddress(address=email_address)
     if check_format:
         regex_check(email_address=email_address_to)
+    if check_tld:
+        from .tld_check import tld_check
+        tld_check(email_address_to)
     if check_blacklist:
         domainlist_check(email_address=email_address_to)
     if not check_dns and not check_smtp:  # check_smtp implies check_dns.
